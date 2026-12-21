@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вопросы к обсуждению книги</title>
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+    background: #1e1e2f;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  .card {
+    background: #2a2a40;
+    border-radius: 16px;
+    padding: 40px 30px;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    line-height: 1.4;
+    transition: transform 0.2s;
+  }
+  .card.pop { transform: scale(1.03); }
+  button {
+    margin-top: 24px;
+    padding: 14px 32px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    background: #6c5ce7;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  button:hover { background: #5a4bd1; }
+  button:active { transform: scale(0.97); }
+</style>
+</head>
+<body>
+
+<div class="card" id="card">Нажми кнопку, чтобы получить вопрос 🎲</div>
+<button id="btn">Спросить</button>
+
+<script>
+  const questions = [
+    "Для кого создавалась эта книга?",
+    "Кому бы ты порекомендовал эту книгу?",
+    "Что захотелось изучить глубже после прочтения этой книги?",
+    "Каки слова или фразы автор сознательно повторяет? подчеркивает? Для чего?",
+    "Что в книге тебя раздражало?",
+    "Что в книге показалось самым трогательным?",
+    "Что в этой книге про тебя?",
+    "Какие звуки наполняют мир книги?",
+    "Кого из героев книги тебе хотелось бы пригласить на кофе?",
+    "Какие ожидания были перед прочтением книги? Они оправдались?",
+    "Какая сцена самая сильная и эмоциональная?",
+    "Опиши книгу только тремя словами",
+    "Про что эта книга в первую очередь?",
+    "О чем должен быть сиквел этой книги?",
+    "Поступки какого персонажа было труднее всего понять?",
+    "Произведение воздействует больше на разум или на чувства?",
+    "Какое настроение дарит эта книга?",
+    "Что поразило или удивило тебя в образе главного героя?",
+    "Какая цитата из книги самая важная?",
+    "Какие слова или фразы показались необычными, новыми?",
+    "Какая музыка стала бы лучшим саундтреком к книге?",
+    "Над чем книга заставила тебя задуматься?",
+    "Столкновение каких культур есть в произведении?",
+    "Какого цвета повествование?",
+    "Какой стиль написания? (гладкий, резкий, свободный)",
+    "Какие приемы использует автор? (метафоры, умолчания, оксюморон, градация)",
+    "С какими запахами ассоциируется книга?",
+    "Что в книге зацепило больше всего?",
+    "Хотел бы ты пожить в мире книги?",
+    "По каким словам или фразам можно было бы различить персонажей?",
+    "Как соотновится произведение с сегодняшним днем?"
+  ];
+
+  const card = document.getElementById('card');
+  const btn = document.getElementById('btn');
+  let last = -1;
+
+  btn.addEventListener('click', () => {
+    let i;
+    do {
+      i = Math.floor(Math.random() * questions.length);
+    } while (i === last && questions.length > 1);
+    last = i;
+
+    card.classList.add('pop');
+    setTimeout(() => card.classList.remove('pop'), 200);
+
+    card.textContent = questions[i];
+  });
+</script>
+
+</body>
+</html>
