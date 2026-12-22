@@ -92,18 +92,27 @@
       const card = document.getElementById('card');
       const btn = document.getElementById('btn');
       let last = -1;
+      var chosen = [];
 
       btn.addEventListener('click', () => {
         let i;
-        do {
-          i = Math.floor(Math.random() * questions.length);
-        } while (i === last && questions.length > 1);
-        last = i;
+
+        if (chosen.length >= questions.length) {
+          sentense = 'Вопросы закончились';
+        } else {
+          do {
+            i = Math.floor(Math.random() * questions.length);
+          } while (i === last || chosen.includes(i));
+
+          last = i;
+          chosen.push(i);
+          sentense = questions[i];
+        }
 
         card.classList.add('pop');
         setTimeout(() => card.classList.remove('pop'), 200);
 
-        card.textContent = questions[i];
+        card.textContent = sentense;
       });
     </script>
   </body>
